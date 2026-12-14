@@ -35,6 +35,6 @@
   - 프로젝트 생성 시 "Grant API access to new tables automatically"가 꺼져 있어 schema.sql에 명시적 GRANT 추가
 - dev 서버 기동, 비로그인 → /login 리다이렉트 확인. 로그 insight: `/login` searchParams가 Suspense 밖(instant navigation 권고, 동작 영향 없음)
 - 첫 회원 가입(본인) → SQL로 admin·approved 지정 → `/admin` 회원 관리 화면 표시 확인
-- 휴대폰 접속용 `allowedDevOrigins: ["210.99.162.40"]` 추가. PC Wi-Fi가 공인 IP·Public 프로필이라 방화벽 허용 시 인터넷에 노출될 수 있음
+- 휴대폰 접속용 `allowedDevOrigins`는 `.env.local`의 `DEV_ORIGIN`(PC IP)에서 읽는다. 공개 저장소에 IP를 남기지 않음. PC가 공인 IP라 방화벽 허용 시 인터넷 노출 주의
 - dev 콘솔 insight: RootLayout에서 `Date.now()` prerender 경고(동작 영향 없음, 미조치)
 - 미검증: 글·사진·프로필 이미지 업로드 흐름, 브라우저 E2E(가입→승인→작성→업로드), security-reviewer 검토(사용자가 중단)
